@@ -226,7 +226,7 @@
 		"title<.*deepseek.*>": "󰚩 ",
 		"title<.*qwen.*>": "󰚩 ",
 		"class<subl>": "󰅳 ",
-		"class<slack>": " ",
+		"class<[Ss]lack|com.slack.Slack>":" ",
 
 		"class<mpv>": " ",
 		"class<celluloid|Zoom>": " ",
