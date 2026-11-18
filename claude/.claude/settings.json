@@ -136,17 +136,6 @@
         ]
       }
     ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": false
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "AskUserQuestion",
