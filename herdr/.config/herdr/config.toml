@@ -1,0 +1,30 @@
+onboarding = false
+
+[theme]
+name = "one-dark"
+auto_switch = false
+
+[ui.toast]
+delivery = "herdr"
+
+# Checkouts de worktree FUERA del proyecto (es el valor por defecto, explícito a propósito):
+# dentro del repo harían que los indexadores del editor los recorran.
+[worktrees]
+directory = "~/.herdr/worktrees"
+
+# Filas de Space: cada worktree es un workspace hijo, así que la rama y el estado de git
+# identifican la tarea de un vistazo. $tarea lo rellena /iniciar-tarea con report-metadata.
+[ui.sidebar.spaces]
+rows = [
+  ["state_icon", "workspace"],
+  ["branch", "git_status"],
+  ["$tarea"],
+]
+
+# Filas de Agent: el título de la sesión (lo que Claude pone en la terminal) en vez del
+# nombre del agente, para distinguir varias sesiones dentro del mismo Space.
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "workspace", "tab"],
+  ["terminal_title_stripped"],
+]

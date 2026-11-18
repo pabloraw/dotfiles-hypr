@@ -8,6 +8,8 @@ Mis archivos de configuración para Hyprland y aplicaciones relacionadas.
 - **Waybar** - Barra de estado
 - **Rofi** - Lanzador de aplicaciones
 - **Kitty** - Emulador de terminal
+- **Claude Code** (`claude`) - `CLAUDE.md` global, `settings.json` y skills propias
+- **herdr** (`herdr`) - `config.toml` del multiplexor de agentes
 
 ## Requisitos
 

@@ -13,4 +13,6 @@
 # OS files
 .DS_Store
 Thumbs.db
-.claude/
+
+# Ajustes locales de Claude Code para ESTE repo (no el paquete stow claude/.claude/)
+/.claude/
