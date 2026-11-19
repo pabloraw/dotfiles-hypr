@@ -126,16 +126,6 @@
   "hooks": {
     "Notification": [
       {
-        "matcher": "permission_prompt",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
-      {
         "hooks": [
           {
             "type": "http",
@@ -155,26 +145,6 @@
       }
     ],
     "PostToolUse": [
-      {
-        "matcher": "AskUserQuestion",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
-      {
-        "matcher": "ExitPlanMode",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -196,26 +166,6 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "AskUserQuestion",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
-      {
-        "matcher": "ExitPlanMode",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
-      {
         "hooks": [
           {
             "type": "http",
@@ -235,15 +185,6 @@
       }
     ],
     "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -277,15 +218,6 @@
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
             "type": "http",
             "url": "http://127.0.0.1:24600/hook",
             "timeout": 5,
@@ -306,15 +238,6 @@
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
             "type": "http",
             "url": "http://127.0.0.1:24600/hook",
             "timeout": 5,
@@ -332,15 +255,6 @@
       }
     ],
     "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "'/home/pablo/.local/bin/moshi-hook' claude-hook",
-            "async": true
-          }
-        ]
-      },
       {
         "hooks": [
           {
