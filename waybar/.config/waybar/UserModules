@@ -82,12 +82,23 @@
 	"group/info": {
 		"orientation": "horizontal",
 		"modules": [
+			"custom/sync-drive",
 			"custom/weather",
 			"network#s",
 			"bluetooth#s",
 			"pulseaudio#s",
 			"pulseaudio#mic"
 		]
+	},
+	// Sincronización con Google Drive (servicio sync-drive); color por clase en el CSS
+	"custom/sync-drive": {
+		"format": "{}",
+		"return-type": "json",
+		"exec": "$HOME/.local/bin/syncctl status --waybar --follow",
+		"on-click": "$HOME/.local/bin/syncctl toggle",
+		"on-click-right": "$HOME/.local/bin/syncctl menu",
+		"on-click-middle": "$HOME/.local/bin/syncctl sync",
+		"tooltip": true
 	},
 	"network#s": {
 		"interval": 5,

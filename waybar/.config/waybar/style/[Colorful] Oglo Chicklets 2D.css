@@ -340,6 +340,45 @@ label:focus {
     color: #7a8478;
 }
 
+/* sync-drive: el estado va en el color del icono (Everforest) */
+#info #custom-sync-drive {
+    background-color: transparent;
+    color: #a7c080;
+    margin: 0;
+    padding: 0 6px;
+}
+
+#info #custom-sync-drive.syncing {
+    color: #7fbbb3;
+}
+
+#info #custom-sync-drive.paused {
+    color: #dbbc7f;
+}
+
+#info #custom-sync-drive.offline {
+    color: #7a8478;
+}
+
+#info #custom-sync-drive.error {
+    color: #ee606a;
+}
+
+/* Freno de borrados: pide confirmación, así que parpadea en rojo */
+#info #custom-sync-drive.braked {
+    color: #2d353b;
+    background-color: #ee606a;
+    border-radius: 3px;
+    animation: sync-drive-blink 1s steps(2, start) infinite;
+}
+
+@keyframes sync-drive-blink {
+    to {
+        background-color: transparent;
+        color: #ee606a;
+    }
+}
+
 /* Bandeja plegable */
 #custom-tray-arrow {
     color: #7a8478;
