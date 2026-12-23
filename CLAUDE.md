@@ -94,6 +94,11 @@ No son de Hyprland, pero viven aquí para tenerlos versionados con el mismo stow
 - `settings.json` lo reescriben herramientas al instalar hooks (Moshi, herdr, therd) o al cambiar
   permisos: revisa `git diff` antes de commitear. Si alguna lo reemplaza en vez de escribir a través
   del enlace, `~/.claude/settings.json` dejará de ser symlink (`test -L` lo detecta).
+- El bloque `autoMode.environment` de `settings.json` es privado y no se versiona: lo quita al commitear
+  el filtro `claude-settings` (`.gitattributes`). En un clon nuevo hay que activarlo una vez:
+  `git config filter.claude-settings.clean "jq --indent 2 'del(.autoMode.environment)'"` y
+  `git config filter.claude-settings.required true`. Un `git checkout` o `git restore` de ese archivo
+  borra el bloque local.
 - El hook `~/.claude/hooks/herdr-agent-state.sh` no se versiona: lo regenera `herdr integration install`.
 - **El repo es público.** `settings.json` y las skills describen proyectos y rutas personales; decide
   qué subir antes de hacer push.
