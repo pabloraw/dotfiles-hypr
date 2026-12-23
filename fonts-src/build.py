@@ -31,6 +31,8 @@ ICONS = {
     "supabase": 0x100004,
     "vercel": 0x100005,
     "crisopa": 0x100006,
+    "herdr": 0x100007,
+    "chatgpt": 0x100008,
 }
 
 UPM = 1000

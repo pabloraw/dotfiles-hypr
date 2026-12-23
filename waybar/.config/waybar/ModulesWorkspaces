@@ -189,6 +189,7 @@
 		"class<google-chrome> title<.*Supabase.*>": "􀀄 ",
 		"class<google-chrome> title<.*Vercel.*>": "􀀅 ",
 		"class<google-chrome> title<.*([Cc]risopa|localhost:4000).*>": "􀀆 ",
+		"class<herdr-app>": "􀀇 ",
 
 		"title<.*amazon.*>": " ",
 		"title<.*reddit.*>": " ",
@@ -222,7 +223,7 @@
 		"title<.*facebook.*>": " ",
 		"title<.*Discord.*>": " ",
 
-		"title<.*ChatGPT.*>": "󰚩 ",
+		"title<.*ChatGPT.*>": "􀀈 ",
 		"title<.*deepseek.*>": "󰚩 ",
 		"title<.*qwen.*>": "󰚩 ",
 		"class<subl>": "󰅳 ",
