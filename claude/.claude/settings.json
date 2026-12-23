@@ -108,7 +108,6 @@
       "Bash(gh pr create:*)",
       "Bash(gh pr merge:*)",
       "Bash(git clean:*)",
-      "Bash(git merge:*)",
       "Bash(git push --force-with-lease:*)",
       "Bash(git push:*)",
       "Bash(git reset --hard:*)",
@@ -415,6 +414,9 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline.sh"
@@ -426,9 +428,50 @@
     "productivity@synced": false,
     "skill-creator@claude-plugins-official": false
   },
+  "extraKnownMarketplaces": {
+    "marketing-skills": {
+      "source": {
+        "source": "github",
+        "repo": "grayskripko/marketing-skills"
+      }
+    }
+  },
   "language": "spanish",
+  "feedbackDrafts": "notify",
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "tui": "default",
   "voice": {
     "enabled": true,
@@ -436,6 +479,7 @@
   },
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
+  "switchModelsOnFlag": false,
   "agentPushNotifEnabled": false,
   "skipAutoPermissionPrompt": true,
   "autoMode": {
@@ -447,5 +491,6 @@
       "$defaults",
       "Deleting source code, tests, configuration, migrations, .git, node_modules lockfiles or anything outside the project working directory"
     ]
-  }
+  },
+  "voiceEnabled": true
 }
