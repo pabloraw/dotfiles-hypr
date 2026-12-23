@@ -49,29 +49,28 @@ difícil de desenredar. Ofrece las dos salidas y que el usuario elija:
 
 ## Worktree
 
-Comprueba primero si estamos dentro de herdr:
+Comprueba primero si estamos dentro de herdr (`HERDR_ENV` no basta: la app gráfica no lo define):
 
 ```bash
-test "${HERDR_ENV:-}" = 1
+bash ~/.claude/skills/herdr-worktree/scripts/modo.sh   # app | tui | ninguno
 ```
 
-### A) Dentro de herdr (vía preferida)
+### A) Dentro de herdr: `app` o `tui` (vía preferida)
 
-El worktree se abre como **workspace propio**, anidado bajo el del repo en la barra lateral. **Esta
+El worktree se abre en su **propio space**, anidado bajo el del repo en la barra lateral. **Esta
 sesión se muda ahí con todo su contexto**; no se arranca un agente nuevo.
 
-Compón el skill global **`herdr-worktree`**, que lleva toda la mecánica (workspace padre,
-`herdr worktree create`, `.worktreeinclude`, mudar la sesión, retirar al cerrar). Pásale:
+Compón el skill global **`herdr-worktree`**, que lleva toda la mecánica (crear el checkout,
+`.worktreeinclude`, mudar la sesión, retirar al cerrar) y tiene una sección para cada herdr. Pásale:
 
 - **rama**: `<tipo>/<slug>` según el modo.
 - **base**: `origin/<rama por defecto>` (normalmente `origin/main`), no `HEAD`.
-- **etiqueta**: la desc corta, y el metadato de la fila con
-  `--source iniciar-tarea --token tarea="<desc corta>"`.
+- **etiqueta**: la desc corta. En la TUI, además `--source iniciar-tarea`.
 
 Si el `CLAUDE.md` del proyecto dice algo sobre worktrees (qué trae `.worktreeinclude`, a qué BD
 apunta el `.env`, hooks que deben viajar), tenlo en cuenta y dilo al confirmar.
 
-### B) Fuera de herdr (respaldo)
+### B) Fuera de herdr: `ninguno` (respaldo)
 
 Aislamiento nativo de Claude Code:
 

@@ -59,10 +59,13 @@ la que corre.
 
 ### En herdr
 
+Lo es si `bash ~/.claude/skills/herdr-worktree/scripts/modo.sh` responde `app` o `tui`.
+
 El paso 4 ya se ocupa de la rama; herdr solo retira el **checkout**. Compón el skill global
-**`herdr-worktree`** (sección "Retirar"). En resumen: `ExitWorktree` con `"keep"` y luego su script
-`retirar.sh`, que saca el pane al workspace del repo y solo entonces quita el checkout — en ese
-orden, porque retirar el workspace cierra el pane en el que corres.
+**`herdr-worktree`** (sección "Retirar" del herdr que toque). En resumen: `ExitWorktree` con `"keep"`
+y luego su script (`app-retirar.sh` en la app, `retirar.sh` en la TUI), que devuelve la sesión al
+space del repo y solo entonces quita el checkout — en ese orden, porque cerrar el space del worktree
+mata la sesión que corra dentro.
 
 Si la vía fue **PR**, no retires nada todavía: la rama sigue viva hasta que se mergee en GitHub. Dilo
 y deja el worktree donde está.

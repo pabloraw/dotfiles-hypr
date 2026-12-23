@@ -1,6 +1,6 @@
 ---
 name: herdr-worktree
-description: Mecánica de worktrees de git dentro de herdr — abrir uno como workspace propio anidado bajo el repo, mudar esta sesión ahí con su contexto, y retirarlo al terminar. Úsala cuando estemos dentro de herdr (HERDR_ENV=1) y haya que crear, habitar o retirar un worktree, normalmente compuesta desde un skill de proyecto que ya decidió rama y base.
+description: Mecánica de worktrees de git dentro de herdr, tanto la app gráfica (herdr-app) como la TUI — crear uno o abrir uno existente en su propio space anidado bajo el repo, mudar esta sesión ahí con su contexto, y retirarlo al terminar. Úsala cuando estemos dentro de herdr (HC_TERMINAL_ID o HERDR_ENV=1) y haya que crear, abrir, habitar o retirar un worktree («abre el worktree de X»), a menudo compuesta desde un skill de proyecto que ya decidió rama y base.
 ---
 
 # Worktrees en herdr
@@ -13,17 +13,89 @@ la invocación.
 
 ## Antes de nada
 
+Hay dos herdr distintos y no comparten comandos. Pregunta en cuál corre esta sesión:
+
 ```bash
-test "${HERDR_ENV:-}" = 1
+bash ~/.claude/skills/herdr-worktree/scripts/modo.sh
 ```
 
-Si no estamos en herdr, esta skill no aplica: usa el aislamiento nativo de Claude Code
-(`EnterWorktree`, o `Agent` con `isolation: "worktree"`).
+| Respuesta | Qué es | Qué usar |
+|---|---|---|
+| `app` | La app gráfica `herdr-app` | La sección **En herdr-app**, justo debajo. El resto de la skill no aplica. |
+| `tui` | La TUI `herdr` (`HERDR_ENV=1`) | De **En la TUI** hasta el final. |
+| `ninguno` | Fuera de herdr, o en una terminal de otra máquina | El aislamiento nativo de Claude Code (`EnterWorktree`, o `Agent` con `isolation: "worktree"`). |
+
+Que `HERDR_ENV` esté vacío **no** significa que no estemos en herdr: la app no lo define.
+
+## En herdr-app
+
+Un worktree abierto es un **space** cuya carpeta es el checkout; la barra lo anida sola bajo el repo,
+sin registrar ningún padre. Los scripts imprimen el progreso en stderr y un único JSON en stdout
+(`ok: true` con los ids, u `ok: false` con `stage` y `error`).
+
+### Crear o abrir, y mudarse
+
+```bash
+# Crear (la rama no existe todavía)
+bash ~/.claude/skills/herdr-worktree/scripts/app-abrir.sh \
+  --repo <checkout principal> --branch <rama> --base origin/main --label "<desc corta>"
+
+# Abrir uno que ya existe (o una rama existente sin worktree)
+bash ~/.claude/skills/herdr-worktree/scripts/app-abrir.sh \
+  --repo <checkout principal> --branch <rama> --existente [--label "<desc corta>"]
+```
+
+`git worktree list` da el checkout principal (la primera línea) y las ramas con worktree.
+
+El script crea el checkout si falta (y ahí copia lo gitignorado de `.worktreeinclude`), abre su space
+o reutiliza el que haya, deja una terminal de repuesto si el space de origen se iba a quedar vacío,
+**muda la terminal viva de esta sesión** y la enfoca. Mira `moved` en el JSON:
+
+- **`moved: true`** → haz **una única llamada a herramienta**: `EnterWorktree(path: "<path del JSON>")`.
+  Pide aprobación (ruta fuera de `.claude/worktrees/`): es lo esperado. Si el usuario la rechaza, la
+  sesión queda en el space del worktree pero con el directorio del checkout principal: dilo y no
+  edites nada hasta resolverlo.
+- **`moved: false`** → ese worktree ya tiene otro agente dentro. El script solo ha enseñado su space:
+  dilo y **no** llames a `EnterWorktree`, seríais dos sesiones escribiendo en el mismo checkout.
+
+Lánzalo desde el checkout principal: `EnterWorktree` no salta de un worktree de herdr a otro. Di en el
+resumen qué se copió (`copied`).
+
+### Retirar
+
+Primero, desde dentro: la limpieza del proyecto (p. ej. `./scripts/db-local.sh retirar`) y
+`ExitWorktree(action: "keep")` (**nunca `"remove"`**). Y entonces:
+
+```bash
+bash ~/.claude/skills/herdr-worktree/scripts/app-retirar.sh --path <ruta del worktree>
+```
+
+Devuelve esta sesión al space del que salió (o al del repo; si no hay, lo crea), cierra el space del
+worktree **con las shells que queden en él** y quita el checkout. Se niega, sin tocar nada, si el árbol
+está sucio o si hay otro agente en ese space: díselo al usuario, no lo fuerces. Nunca borra la rama. Si
+quedan restos, los lista en `leftovers`: dilo, no los borres tú.
+
+La sesión se queda como tab del space del repo. Al terminar todo, **pregunta si la cierra o la
+conserva**; si la cierra, escribe antes tu mensaje final y, como última llamada, usa
+`herdr-app do tab.close '{"id":"<tab>","confirmed":true}'` con el tab que contiene tu
+`$HC_TERMINAL_ID` en `herdr-app ls`. Cerrar el último tab de un space cierra el space.
+
+### Si algo falla a medias
+
+- `herdr-app ls` da los spaces, sus tabs y terminales. Tu terminal es `$HC_TERMINAL_ID`.
+- Mudar una terminal son dos pasos, en este orden: `herdr-app do terminal.park '{"terminal":"<t>"}'` (la
+  saca de su space sin cerrarla) y `hc label <t> herdr.space=<space> herdr.tab=<id nuevo>`. Solo con
+  las etiquetas no se mueve.
+- Una terminal soltada que no aparece en ningún space **sigue viva**: vuelve a etiquetarla. El script
+  ya la devuelve a su sitio si no llega al destino.
+- Cerrar un pane, tab o space **termina** lo que corra dentro. Un space sin terminales se cierra solo.
+
+## En la TUI
 
 Los comandos de herdr devuelven JSON. **Lee de la respuesta** el `workspace_id`, la ruta del checkout
 y los ids de pane; no los adivines ni los deduzcas del orden de la barra lateral.
 
-## Vía rápida: los scripts (úsala por defecto)
+### Vía rápida: los scripts (úsala por defecto)
 
 Toda la mecánica de herdr va en **una sola llamada** por sentido. Cada script imprime el progreso en
 stderr y un único JSON en stdout (`ok: true` con los ids, u `ok: false` con `stage` y `error`).
