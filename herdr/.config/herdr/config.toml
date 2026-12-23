@@ -28,3 +28,8 @@ rows = [
   ["state_icon", "workspace", "tab"],
   ["terminal_title_stripped"],
 ]
+
+# Ctrl+Tab además del prefijo: es lo que envían los botones laterales del ratón (Hyprland).
+[keys]
+previous_tab = ["prefix+p", "ctrl+shift+tab"]
+next_tab = ["prefix+n", "ctrl+tab"]
